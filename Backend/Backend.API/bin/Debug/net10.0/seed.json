@@ -1,0 +1,59 @@
+{
+    "roles": [ "admin", "student" ],
+    "admin": {
+        "name": "Administrador",
+        "email": "admin@gmail.com",
+        "password": "Admin123!"
+    },
+    "Teachers": [
+    {
+      "Name": "Juan",
+      "LastName": "Perez",
+      "Email": "juan@school.com",
+      "Speciality": "Matematicas",
+      "Subjects": ["Matematicas", "Fisica"]
+    },
+    {
+      "Name": "Ana",
+      "LastName": "Lopez",
+      "Email": "ana@school.com",
+      "Speciality": "Quimica",
+      "Subjects": ["Quimica", "Biologia"]
+    },
+    {
+      "Name": "Carlos",
+      "LastName": "Gomez",
+      "Email": "carlos@school.com",
+      "Speciality": "Historia",
+      "Subjects": ["Historia", "Geografia"]
+    },
+    {
+      "Name": "Maria",
+      "LastName": "Torres",
+      "Email": "maria@school.com",
+      "Speciality": "Idiomas",
+      "Subjects": ["Ingles", "Frances"]
+    },
+    {
+      "Name": "Pedro",
+      "LastName": "Ramirez",
+      "Email": "pedro@school.com",
+      "Speciality": "Tecnologia",
+      "Subjects": ["Programacion", "Robotica"]
+    }
+  ],
+
+  "Subjects": [
+    { "Name": "Matematicas", "Credits": 3 },
+    { "Name": "Fisica", "Credits": 3 },
+    { "Name": "Quimica", "Credits": 3 },
+    { "Name": "Biologia", "Credits": 3 },
+    { "Name": "Historia", "Credits": 3 },
+    { "Name": "Geografia", "Credits": 3 },
+    { "Name": "Ingles", "Credits": 3 },
+    { "Name": "Frances", "Credits": 3 },
+    { "Name": "Programacion", "Credits": 3 },
+    { "Name": "Robotica", "Credits": 3 }
+  ]
+
+}

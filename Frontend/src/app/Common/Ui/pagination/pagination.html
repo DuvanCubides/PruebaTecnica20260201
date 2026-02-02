@@ -1,0 +1,37 @@
+@if (totalPages > 1) {
+  <div class="flex justify-end my-4 mx-4 gap-2">
+    <button
+      class="px-3 py-1 border rounded"
+      (click)="change(currentPage - 1)"
+      [disabled]="currentPage === 1"
+      [class.cursor-pointer]="currentPage !== 1"
+      [class.cursor-not-allowed]="currentPage === 1"
+    >
+      «
+    </button>
+
+    @for (p of pages(); track p) {
+      <button
+        (click)="change(p)"
+        class="px-3 py-1 border rounded"
+        [class.bg-blue-500]="p === currentPage"
+        [class.text-white]="p === currentPage"
+        [class.cursor-pointer]="p !== currentPage"
+        [class.cursor-not-allowed]="p === currentPage"
+        [disabled]="p === currentPage"
+      >
+        {{ p }}
+      </button>
+    }
+
+    <button
+      class="px-3 py-1 border rounded"
+      (click)="change(currentPage + 1)"
+      [disabled]="currentPage === totalPages"
+      [class.cursor-pointer]="currentPage !== totalPages"
+      [class.cursor-not-allowed]="currentPage === totalPages"
+    >
+      »
+    </button>
+  </div>
+}

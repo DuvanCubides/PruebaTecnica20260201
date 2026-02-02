@@ -1,0 +1,89 @@
+<div class="px-6 py-4">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold">Asignación de Materias</h1>
+    <button (click)="open()" class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">
+      Nueva Asignación
+    </button>
+  </div>
+
+  <div class="bg-white rounded-lg shadow overflow-hidden">
+    <table class="w-full">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="px-4 py-2 text-left">Estudiante</th>
+          <th class="px-4 py-2 text-left">Materia</th>
+          <th class="px-4 py-2 text-left">Profesor</th>
+          <th class="px-4 py-2 text-left">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of allocations; track item.id) {
+          <tr class="border-t">
+            <td class="px-4 py-2">{{ item.studentName }}</td>
+            <td class="px-4 py-2">{{ item.subjectName }}</td>
+            <td class="px-4 py-2">{{ item.teacherName }}</td>
+            <td class="px-4 py-2 space-x-2">
+              <button (click)="openDelete(item.id)" class="text-red-600 hover:underline">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        }
+        @if (allocations.length === 0) {
+          <tr>
+            <td colspan="4" class="px-4 py-4 text-center text-gray-500">
+              No hay asignaciones registradas.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <app-pagination
+      [totalPages]="totalPages"
+      [pageSize]="params.pageSize"
+      [currentPage]="params.pageIndex"
+      (pageChange)="changePage($event)"
+    >
+    </app-pagination>
+  </div>
+</div>
+
+<app-modal [show]="showModal" title="Asignar materia a estudiante" (close)="showModal = false">
+  <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4">
+    <div>
+      <label for="classId" class="block mb-1 font-medium">Clase (Materia - Profesor)</label>
+      <select id="classId" formControlName="classId" class="w-full border rounded p-2">
+        <option value="">Seleccione clase</option>
+        @for (c of classes; track c.id) {
+          <option [value]="c.id">{{ c.subjectName }} - {{ c.teacherName }}</option>
+        }
+      </select>
+    </div>
+    <div class="flex justify-end gap-2 pt-4">
+      <button
+        type="button"
+        (click)="showModal = false"
+        class="px-4 py-2 bg-slate-200 rounded hover:bg-slate-300"
+      >
+        Cancelar
+      </button>
+
+      <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">
+        Asignar
+      </button>
+    </div>
+  </form>
+</app-modal>
+
+<app-modal [show]="showDeleteModal" title="Eliminar asignación" (close)="showDeleteModal = false">
+  <p class="mb-4">¿Seguro que deseas eliminar esta asignación?</p>
+
+  <div class="flex justify-end space-x-2">
+    <button (click)="showDeleteModal = false" class="px-4 py-2 bg-slate-200 rounded cursor-pointer">
+      Cancelar
+    </button>
+    <button (click)="delete()" class="px-4 py-2 bg-red-600 text-white rounded cursor-pointer">
+      Eliminar
+    </button>
+  </div>
+</app-modal>

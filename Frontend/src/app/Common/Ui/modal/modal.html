@@ -1,0 +1,25 @@
+@if (show) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center">
+    <div
+      class="absolute inset-0 bg-black/50"
+      tabindex="0"
+      role="button"
+      aria-label="Close modal"
+      (click)="close.emit()"
+      (keyup)="
+        ($event.key === 'Escape' || $event.key === 'Enter' || $event.key === ' ') && close.emit()
+      "
+    ></div>
+
+    <div class="relative bg-white rounded-xl shadow-xl w-full max-w-lg p-6 animate-fadeIn">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-lg font-semibold">{{ title }}</h2>
+        <button (click)="close.emit()" class="text-slate-500 hover:text-red-500 cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <ng-content></ng-content>
+    </div>
+  </div>
+}

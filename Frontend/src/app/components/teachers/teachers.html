@@ -1,0 +1,103 @@
+<div class="min-h-screen bg-slate-100 p-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-semibold">Profesores</h1>
+      <button
+        (click)="openCreate()"
+        class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg shadow"
+      >
+        + Nuevo profesor
+      </button>
+    </div>
+
+    <div class="bg-white rounded-xl shadow overflow-hidden">
+      <table class="w-full">
+        <thead class="bg-slate-200">
+          <tr>
+            <th class="text-left p-3">Nombre</th>
+            <th class="text-left p-3">Apellido</th>
+            <th class="text-left p-3">Email</th>
+            <th class="text-left p-3">Especialidad</th>
+            <th class="text-left p-3">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of Teaches; track p.id) {
+            <tr class="border-t">
+              <td class="p-3">{{ p.name }}</td>
+              <td class="p-3">{{ p.lastName }}</td>
+              <td class="p-3">{{ p.email }}</td>
+              <td class="p-3">{{ p.speciality }}</td>
+              <td class="p-3 space-x-3">
+                <button (click)="openEdit(p)" class="text-blue-600 hover:underline">Editar</button>
+                <button (click)="openDelete(p.id)" class="text-red-600 hover:underline">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          }
+          @if (Teaches.length === 0) {
+            <tr>
+              <td colspan="5" class="text-center p-6 text-slate-500">
+                No hay Profesores registrados
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <app-pagination
+        [totalPages]="totalPages"
+        [pageSize]="params.pageSize"
+        [currentPage]="params.pageIndex"
+        (pageChange)="changePage($event)"
+      >
+      </app-pagination>
+    </div>
+  </div>
+
+  <app-modal
+    [show]="showFormModal"
+    [title]="editing ? 'Editar profesor' : 'Nuevo profesor'"
+    (close)="showFormModal = false"
+  >
+    <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4">
+      <app-input-field label="Nombre" formControlName="name"> </app-input-field>
+
+      <app-input-field label="Apellido" formControlName="lastName"> </app-input-field>
+
+      <app-input-field label="Email" type="email" formControlName="email"> </app-input-field>
+
+      <app-input-field label="Especialidad" formControlName="speciality"> </app-input-field>
+
+      <div class="flex justify-end space-x-2 pt-4">
+        <button
+          type="button"
+          (click)="showFormModal = false"
+          class="px-4 py-2 rounded bg-slate-200"
+        >
+          Cancelar
+        </button>
+        <button type="submit" class="px-4 py-2 rounded bg-indigo-600 text-white">Guardar</button>
+      </div>
+    </form>
+  </app-modal>
+
+  <app-modal [show]="showDeleteModal" title="Eliminar profesor" (close)="showDeleteModal = false">
+    <p class="mb-4">¿Seguro que deseas eliminar este profesor?</p>
+
+    <div class="flex justify-end space-x-2">
+      <button
+        (click)="showDeleteModal = false"
+        class="px-4 py-2 bg-slate-200 rounded cursor-pointer"
+      >
+        Cancelar
+      </button>
+      <button
+        (click)="confirmDelete()"
+        class="px-4 py-2 bg-red-600 text-white rounded cursor-pointer"
+      >
+        Eliminar
+      </button>
+    </div>
+  </app-modal>
+</div>

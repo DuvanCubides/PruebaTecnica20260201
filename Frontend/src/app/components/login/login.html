@@ -1,0 +1,35 @@
+<div
+  class="min-h-screen flex items-center justify-center bg-linear-to-br from slat-100 to-slate-200 px-4"
+>
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
+    <div class="text-center mb-6">
+      <h1 class="text-2xl font-semibold text-slate-800">Portal Universitario</h1>
+    </div>
+
+    <form class="space-y-10" [formGroup]="form" (ngSubmit)="submit()">
+      <app-input-field
+        label="Email"
+        type="email"
+        placeholder="test@gmail.com"
+        formControlName="email"
+      >
+      </app-input-field>
+      <app-input-field
+        label="Contraseña"
+        type="password"
+        placeholder="••••••••"
+        formControlName="password"
+      >
+      </app-input-field>
+      <button
+        type="submit"
+        class="w-full mt-5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 rounded-lg transition shadow-md"
+      >
+        Iniciar sesión
+      </button>
+    </form>
+    <div class="text-center mt-6 text-sm text-slate-500">
+      <a href="register" class="hover:text-indigo-600 transition">Registrarse</a>
+    </div>
+  </div>
+</div>

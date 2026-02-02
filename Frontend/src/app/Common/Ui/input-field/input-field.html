@@ -1,0 +1,17 @@
+<div>
+  <label for="input-field" class="block text-sm font-medium text-slate-600 mb-1">
+    {{ label }}
+  </label>
+
+  <div class="relative">
+    <input
+      id="input-field"
+      [type]="inputType"
+      [value]="value"
+      (input)="handleInput($event)"
+      [placeholder]="placeholder"
+      [disabled]="disabled"
+      class="w-full rounded-lg border border-slate-300 px-4 py-2 pr-10 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+    />
+  </div>
+</div>

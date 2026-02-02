@@ -1,0 +1,112 @@
+<div class="min-h-screen bg-slate-100 p-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-semibold">Clases</h1>
+      <button
+        (click)="openCreate()"
+        class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg shadow cursor-pointer"
+      >
+        + Nueva clase
+      </button>
+    </div>
+
+    <div class="bg-white rounded-xl shadow overflow-hidden">
+      <table class="w-full">
+        <thead class="bg-slate-200">
+          <tr>
+            <th class="text-left p-3">Profesor</th>
+            <th class="text-left p-3">Materia</th>
+            <th class="text-left p-3">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of classes; track c.id) {
+            <tr class="border-t">
+              <td class="p-3">{{ c.teacherName }}</td>
+              <td class="p-3">{{ c.subjectName }}</td>
+              <td class="p-3 space-x-3">
+                <button (click)="openEdit(c)" class="text-blue-600 hover:underline">Editar</button>
+                <button (click)="openDelete(c.id)" class="text-red-600 hover:underline">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          }
+
+          @if (classes.length === 0) {
+            <tr>
+              <td colspan="3" class="text-center p-6 text-slate-500">No hay clases registradas</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <app-pagination
+        [totalPages]="totalPages"
+        [pageSize]="params.pageSize"
+        [currentPage]="params.pageIndex"
+        (pageChange)="changePage($event)"
+      >
+      </app-pagination>
+    </div>
+  </div>
+  <app-modal
+    [show]="showFormModal"
+    [title]="editing ? 'Editar clase' : 'Nueva clase'"
+    (close)="showFormModal = false"
+  >
+    <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4">
+      <label class="block">
+        <span class="text-sm font-medium">Profesor</span>
+        <select formControlName="teacherId" class="w-full border rounded px-3 py-2">
+          <option [ngValue]="null">Seleccione un profesor</option>
+          @for (t of teachers; track t.id) {
+            <option [ngValue]="t.id">
+              {{ t.name }}
+            </option>
+          }
+        </select>
+      </label>
+      <label class="block">
+        <span class="text-sm font-medium">Materia</span>
+        <select formControlName="subjectId" class="w-full border rounded px-3 py-2">
+          <option [ngValue]="null">Seleccione una materia</option>
+          @for (s of subjects; track s.id) {
+            <option [ngValue]="s.id">
+              {{ s.name }}
+            </option>
+          }
+        </select>
+      </label>
+      <div class="flex justify-end space-x-2 pt-4">
+        <button
+          type="button"
+          (click)="showFormModal = false"
+          class="px-4 py-2 rounded bg-slate-200 cursor-pointer"
+        >
+          Cancelar
+        </button>
+        <button type="submit" class="px-4 py-2 rounded bg-indigo-600 text-white cursor-pointer">
+          Guardar
+        </button>
+      </div>
+    </form>
+  </app-modal>
+  <app-modal [show]="showDeleteModal" title="Eliminar clase" (close)="showDeleteModal = false">
+    <p class="mb-4">¿Seguro que deseas eliminar esta clase?</p>
+
+    <div class="flex justify-end space-x-2">
+      <button
+        (click)="showDeleteModal = false"
+        class="px-4 py-2 bg-slate-200 rounded cursor-pointer"
+      >
+        Cancelar
+      </button>
+      <button
+        (click)="confirmDelete()"
+        class="px-4 py-2 bg-red-600 text-white rounded cursor-pointer"
+      >
+        Eliminar
+      </button>
+    </div>
+  </app-modal>
+</div>
